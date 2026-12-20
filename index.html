@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Season 2 • Control Panel</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1017;--panel:#121a25;--panel2:#172231;--line:#263446;--text:#edf3fb;--muted:#91a0b4;--accent:#80b7ff;--green:#54d69a;--red:#ff7474;--amber:#f2c36b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#17263a 0,transparent 38%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px}.login-card{width:min(410px,100%);background:rgba(18,26,37,.94);border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:0 24px 80px #0008}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#9ccaff,#477eb9);display:grid;place-items:center;color:#07111e;font-weight:900;font-size:18px;box-shadow:0 8px 25px #5c9de833}.brand-title{font-weight:750;letter-spacing:.02em}.eyebrow{font-size:11px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:23px;margin:28px 0 5px;letter-spacing:-.03em}.sub{color:var(--muted);margin:0 0 23px}.field{display:grid;gap:7px;margin:15px 0}.field label{font-size:12px;color:#b6c3d3}.field input{width:100%;background:#0c131d;border:1px solid var(--line);border-radius:9px;padding:12px;color:var(--text);outline:none}.field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #80b7ff20}
+.primary{border:0;background:#8bbdff;color:#081321;font-weight:750;border-radius:9px;padding:11px 15px}.primary:hover{background:#acd0ff}.wide{width:100%;margin-top:8px}.hint{font-size:11px;color:var(--muted);margin-top:17px}
+.app{display:grid;grid-template-columns:224px 1fr;min-height:100vh}.sidebar{border-right:1px solid var(--line);background:#0e151f;padding:22px 14px;display:flex;flex-direction:column}.side-brand{padding:0 9px 26px}.nav-label{font-size:10px;color:#718198;letter-spacing:.14em;text-transform:uppercase;padding:10px 10px 7px}.nav{display:grid;gap:5px}.nav button{background:transparent;border:1px solid transparent;color:#aab7c8;text-align:left;padding:10px;border-radius:9px;display:flex;gap:11px;align-items:center}.nav button:hover,.nav button.active{background:#1a293b;border-color:#2b4059;color:#f1f6ff}.nav .ico{width:18px;text-align:center;color:#91bfff}.side-bottom{margin-top:auto;padding:14px 9px 0;color:var(--muted);font-size:11px}
+main{padding:26px clamp(18px,3vw,42px);max-width:1500px;width:100%;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:25px}.page-title{font-size:22px;font-weight:760;letter-spacing:-.03em}.page-sub{color:var(--muted);font-size:12px;margin-top:2px}.user-pill{border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:#bdc9d8;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:linear-gradient(180deg,#141e2b,#111925);border:1px solid var(--line);border-radius:13px;padding:17px;min-width:0}.stat{grid-column:span 3}.wide-card{grid-column:span 8}.side-card{grid-column:span 4}.full{grid-column:1/-1}.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.card-title{font-weight:680}.muted{color:var(--muted)}.small{font-size:11px}.value{font-size:25px;font-weight:760;letter-spacing:-.04em;margin-top:8px}.status{display:inline-flex;align-items:center;gap:7px;border:1px solid #285641;background:#153426;color:#80e0b0;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:650}.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 10px #54d69a80}.status.demo{border-color:#66502c;background:#332916;color:#f0ca7b}.status.demo .dot{background:var(--amber);box-shadow:none}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.action{background:#1b2a3c;border:1px solid #30445e;color:#dceaff;padding:9px 12px;border-radius:8px;font-size:12px}.action:hover{background:#243951}.action.danger{border-color:#63383d;background:#301c22;color:#ffaaaa}.action:disabled{opacity:.5;cursor:not-allowed}
+.progress{height:7px;border-radius:99px;background:#263446;overflow:hidden;margin:10px 0 6px}.progress span{display:block;height:100%;width:42%;background:linear-gradient(90deg,#5d9ee8,#8ac4ff);border-radius:99px}.kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #243142}.kv:last-child{border:0}.kv span:first-child{color:var(--muted)}.notice{border:1px solid #5c4b2e;background:#2b2418;color:#e8cb8c;padding:11px 12px;border-radius:9px;font-size:12px;margin-top:14px}
+.log{background:#0a111a;border:1px solid #243244;border-radius:9px;padding:12px;font:11px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;color:#a8b9cc;min-height:130px;white-space:pre-wrap}
+.section{display:none}.section.active{display:block}.toast{position:fixed;right:22px;bottom:22px;background:#1c2b3c;border:1px solid #3b536f;color:#e8f2ff;padding:12px 16px;border-radius:10px;box-shadow:0 12px 35px #0008;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid var(--line);padding:12px}.side-brand{padding:0 6px 10px}.nav-label,.side-bottom{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:8px 10px}.stat{grid-column:span 6}.wide-card,.side-card{grid-column:1/-1}}
+@media(max-width:480px){main{padding:18px 13px}.stat{grid-column:1/-1}.topbar{align-items:flex-start;flex-direction:column}.user-pill{display:none}}
+</style>
+</head>
+<body>
+<div id="login" class="login-wrap">
+  <form class="login-card" id="loginForm" onsubmit="return handleLogin(event)">
+    <div class="brand"><div class="logo">S2</div><div><div class="brand-title">SEASON 2</div><div class="eyebrow">Minecraft server control</div></div></div>
+    <h1>Welcome back</h1><p class="sub">Sign in to open your server dashboard.</p>
+    <div class="field"><label for="username">Username</label><input id="username" autocomplete="username" placeholder="Enter username" required></div>
+    <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter password" required></div>
+    <button class="primary wide" type="submit">Sign in</button>
+    <div id="loginError" role="alert" style="display:none;color:#ff9292;font-size:12px;margin-top:10px"></div>
+    <div class="hint">Temporary demo login · Username: <b>1</b> · Password: <b>1</b></div>
+  </form>
+</div>
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="side-brand brand"><div class="logo">S2</div><div><div class="brand-title">SEASON 2</div><div class="eyebrow">Control panel</div></div></div>
+    <div class="nav-label">Workspace</div>
+    <nav class="nav">
+      <button class="active" data-page="overview"><span class="ico">▦</span>Overview</button>
+      <button data-page="console"><span class="ico">⌘</span>Console</button>
+      <button data-page="players"><span class="ico">♙</span>Players</button>
+      <button data-page="backups"><span class="ico">◷</span>Backups</button>
+      <button data-page="settings"><span class="ico">⚙</span>Settings</button>
+    </nav>
+    <div class="side-bottom">Season 2 SMP<br><span class="muted">Local dashboard prototype</span></div>
+  </aside>
+  <main>
+    <div class="topbar"><div><div class="page-title" id="pageTitle">Overview</div><div class="page-sub">Manage your Minecraft server</div></div><div class="user-pill">Signed in as <b id="userDisplay">Admin</b></div></div>
+    <section class="section active" id="overview">
+      <div class="grid">
+        <div class="card stat"><div class="muted small">SERVER STATUS</div><div class="value"><span class="status demo"><i class="dot"></i>Demo data</span></div><div class="muted small" style="margin-top:9px">Live connection not configured</div></div>
+        <div class="card stat"><div class="muted small">PLAYERS ONLINE</div><div class="value">—</div><div class="muted small">Waiting for server connection</div></div>
+        <div class="card stat"><div class="muted small">UPTIME</div><div class="value">—</div><div class="muted small">Not connected</div></div>
+        <div class="card stat"><div class="muted small">MEMORY</div><div class="value">—</div><div class="muted small">Live metrics unavailable</div></div>
+        <div class="card wide-card"><div class="card-head"><div class="card-title">Server controls</div><span class="muted small">Actions are placeholders</span></div><div class="actions"><button class="action" data-demo="Start server">▶ Start</button><button class="action" data-demo="Stop server">■ Stop</button><button class="action" data-demo="Restart server">↻ Restart</button></div><div class="notice">These buttons do not control Ubuntu yet. A secure backend and authentication are required before enabling real server actions.</div></div>
+        <div class="card side-card"><div class="card-head"><div class="card-title">Server details</div></div><div class="kv"><span>Server name</span><b>Season 2 SMP</b></div><div class="kv"><span>Platform</span><b>Paper</b></div><div class="kv"><span>Game version</span><b>26.3</b></div><div class="kv"><span>Java port</span><b>25565</b></div></div>
+        <div class="card full"><div class="card-head"><div class="card-title">Recent activity</div><span class="muted small">Sample entries</span></div><div class="log">[SYSTEM] Season 2 Control Panel loaded
+[INFO] Dashboard is running in local demo mode
+[WAIT] Connect a secure server backend to display live logs</div></div>
+      </div>
+    </section>
+    <section class="section" id="console"><div class="card"><div class="card-head"><div class="card-title">Server console</div><span class="status demo"><i class="dot"></i>Not connected</span></div><div class="log">Console output will appear here after a secure backend is configured.</div><div class="field"><label for="command">Send console command</label><input id="command" placeholder="Console connection not configured" disabled></div><button class="action" disabled>Send command</button></div></section>
+    <section class="section" id="players"><div class="card"><div class="card-head"><div class="card-title">Player management</div><span class="muted small">Live player list unavailable</span></div><p class="muted">Connect the backend to view online players, manage permissions, and see player activity.</p></div></section>
+    <section class="section" id="backups"><div class="card"><div class="card-head"><div class="card-title">Backups</div><span class="muted small">Backup automation is configured on Ubuntu</span></div><div class="kv"><span>Backup schedule</span><b>Daily · 4:00 AM Pacific</b></div><div class="kv"><span>Retention</span><b>7 most recent</b></div><div class="notice">This page is informational only. It cannot list or restore server backups until connected to a backend.</div></div></section>
+    <section class="section" id="settings"><div class="card"><div class="card-head"><div class="card-title">Settings</div></div><div class="kv"><span>Dashboard mode</span><b>Local prototype</b></div><div class="kv"><span>Authentication</span><b>Demo only</b></div><div class="notice">The sign-in screen accepts any non-empty username and password. It is not real security. Do not use a real password here or expose this file as a public website.</div><button class="action danger" id="logout">Log out</button></div></section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+function handleLogin(event) {
+  event.preventDefault();
+  var username = document.getElementById('username').value.trim();
+  var password = document.getElementById('password').value;
+  var error = document.getElementById('loginError');
+
+  if (username !== '1' || password !== '1') {
+    error.textContent = 'Incorrect demo login. Enter 1 for both username and password.';
+    error.style.display = 'block';
+    return false;
+  }
+
+  error.style.display = 'none';
+  document.getElementById('userDisplay').textContent = 'Admin';
+  document.getElementById('login').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  return false;
+}
+
+document.querySelectorAll('.nav button').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.nav button').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    document.querySelectorAll('.section').forEach(function(s) { s.classList.remove('active'); });
+    document.getElementById(btn.dataset.page).classList.add('active');
+    document.getElementById('pageTitle').textContent = btn.textContent.trim();
+  });
+});
+
+document.querySelectorAll('[data-demo]').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var toast = document.getElementById('toast');
+    toast.textContent = btn.dataset.demo + ' is disabled in demo mode.';
+    toast.classList.add('show');
+    window.setTimeout(function() { toast.classList.remove('show'); }, 2600);
+  });
+});
+
+document.getElementById('logout').addEventListener('click', function() {
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('login').classList.remove('hidden');
+  document.getElementById('loginForm').reset();
+  document.getElementById('loginError').style.display = 'none';
+});
+</script>
+</body>
+</html>
