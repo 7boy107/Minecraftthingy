@@ -94,7 +94,28 @@ A secure backend and authentication are required before enabling real server act
         </div>
       </div>
     </section>
-    <section class="section" id="players"><div class="card"><div class="card-head"><div class="card-title">Player management</div><span class="muted small">Live player list unavailable</span></div><p class="muted">Connect the backend to view online players, manage permissions, and see player activity.</p></div></section>
+    <section class="section" id="players">
+      <div class="grid">
+        <div class="card stat"><div class="muted small">PLAYERS ONLINE</div><div class="value">—</div><div class="muted small">Waiting for live server data</div></div>
+        <div class="card stat"><div class="muted small">JAVA PLAYERS</div><div class="value">—</div><div class="muted small">Not connected</div></div>
+        <div class="card stat"><div class="muted small">BEDROCK PLAYERS</div><div class="value">—</div><div class="muted small">Not connected</div></div>
+        <div class="card stat"><div class="muted small">PLAYER LIMIT</div><div class="value">20</div><div class="muted small">Configured server maximum</div></div>
+        <div class="card full">
+          <div class="card-head"><div><div class="card-title">Online players</div><div class="muted small">Players currently connected to Season 2 SMP</div></div><span class="status demo"><i class="dot"></i>Waiting for backend</span></div>
+          <div class="kv"><span>Player list</span><b class="muted">Unavailable</b></div>
+          <p class="muted small" style="margin:12px 0 0">No player names or statuses are shown until the server connection supplies live information.</p>
+        </div>
+        <div class="card full">
+          <div class="card-head"><div class="card-title">Player management</div><span class="muted small">Controls locked</span></div>
+          <div class="actions">
+            <button class="action" type="button" disabled>Whitelist player</button>
+            <button class="action" type="button" disabled>Remove player</button>
+            <button class="action" type="button" disabled>Manage OP</button>
+          </div>
+          <div class="notice">Player actions are disabled in this static dashboard. They will require a secure backend and permission checks before they can change your server.</div>
+        </div>
+      </div>
+    </section>
     <section class="section" id="backups"><div class="card"><div class="card-head"><div class="card-title">Backups</div><span class="muted small">Backup automation is configured on Ubuntu</span></div><div class="kv"><span>Backup schedule</span><b>Daily · 4:00 AM Pacific</b></div><div class="kv"><span>Retention</span><b>7 most recent</b></div><div class="notice">This page is informational only. It cannot list or restore server backups until connected to a backend.</div></div></section>
     <section class="section" id="settings"><div class="card"><div class="card-head"><div class="card-title">Settings</div></div><div class="kv"><span>Dashboard mode</span><b>Static HTML demo</b></div><div class="kv"><span>Authentication</span><b>Demo only</b></div><div class="notice">The demo sign-in accepts username 1 and password 1. This is not real security; anyone who can access the HTML can inspect or bypass it. Do not use a real password here.</div><button class="action danger" id="logout">Log out</button></div></section>
   </main>
