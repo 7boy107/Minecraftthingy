@@ -45,6 +45,7 @@ main{padding:26px clamp(18px,3vw,42px);max-width:1500px;width:100%;margin:auto}.
       <button data-page="console"><span class="ico">⌘</span>Console</button>
       <button data-page="players"><span class="ico">♙</span>Players</button>
       <button data-page="backups"><span class="ico">◷</span>Backups</button>
+      <button data-page="maintenance"><span class="ico">◴</span>Maintenance</button>
       <button data-page="settings"><span class="ico">⚙</span>Settings</button>
     </nav>
     <div class="side-bottom">Season 2 SMP<br><span class="muted">Local dashboard prototype</span></div>
@@ -145,7 +146,127 @@ A secure backend and authentication are required before enabling real server act
         </div>
       </div>
     </section>
-    <section class="section" id="settings"><div class="card"><div class="card-head"><div class="card-title">Settings</div></div><div class="kv"><span>Dashboard mode</span><b>Static HTML demo</b></div><div class="kv"><span>Authentication</span><b>Demo only</b></div><div class="notice">The demo sign-in accepts username 1 and password 1. This is not real security; anyone who can access the HTML can inspect or bypass it. Do not use a real password here.</div><button class="action danger" id="logout">Log out</button></div></section>
+    <section class="section" id="maintenance">
+      <div class="grid">
+        <div class="card stat">
+          <div class="muted small">MAINTENANCE STATUS</div>
+          <div class="value"><span class="status demo"><i class="dot"></i>Not connected</span></div>
+          <div class="muted small">Announcements are not active yet</div>
+        </div>
+        <div class="card stat">
+          <div class="muted small">BACKUP WINDOW</div>
+          <div class="value" style="font-size:21px">4:00 AM</div>
+          <div class="muted small">Daily · Pacific time</div>
+        </div>
+        <div class="card stat">
+          <div class="muted small">WARNING LEAD TIME</div>
+          <div class="value">1 min</div>
+          <div class="muted small">Planned player announcement</div>
+        </div>
+        <div class="card stat">
+          <div class="muted small">AUTOMATIC RESTART</div>
+          <div class="value" style="font-size:21px">Enabled</div>
+          <div class="muted small">Systemd restarts service after backup</div>
+        </div>
+
+        <div class="card full">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Automatic maintenance announcements</div>
+              <div class="muted small">Planned messages for scheduled backups and maintenance</div>
+            </div>
+            <span class="status demo"><i class="dot"></i>Not configured</span>
+          </div>
+          <div class="kv"><span>Before maintenance</span><b>1 minute before</b></div>
+          <div class="log" style="min-height:auto">Server Under Automatic Maintenance, Back in 1 Minute!</div>
+          <div class="kv"><span>After the server is back</span><b>When Minecraft is running again</b></div>
+          <div class="log" style="min-height:auto">Maintenance Complete!</div>
+          <div class="notice">These are the requested announcement messages, not active broadcasts yet. The current backup script stops Minecraft and restarts it, but it does not send either message to players.</div>
+        </div>
+
+        <div class="card full">
+          <div class="card-head">
+            <div class="card-title">Maintenance sequence</div>
+            <span class="muted small">Planned workflow</span>
+          </div>
+          <div class="kv"><span>1 · Player warning</span><b>1 minute before the work begins</b></div>
+          <div class="kv"><span>2 · Safe server stop</span><b>Stop Minecraft and save world data</b></div>
+          <div class="kv"><span>3 · Create backup</span><b>Archive world and selected server settings</b></div>
+          <div class="kv"><span>4 · Start server</span><b>Start Minecraft and verify it is active</b></div>
+          <div class="kv"><span>5 · Completion message</span><b>Broadcast after startup is confirmed</b></div>
+          <p class="muted small" style="margin:12px 0 0">The existing backup script already handles the stop, archive, cleanup, and restart steps. The player announcements and startup confirmation still need to be added to the server-side process.</p>
+        </div>
+
+        <div class="card full">
+          <div class="card-head">
+            <div class="card-title">Manual maintenance</div>
+            <span class="muted small">Backend required</span>
+          </div>
+          <div class="actions">
+            <button class="action" type="button" disabled>Announce maintenance</button>
+            <button class="action" type="button" disabled>Restart server</button>
+            <button class="action danger" type="button" disabled>Stop server</button>
+          </div>
+          <div class="notice">Manual announcements, restarts, and shutdowns will stay disabled until a secure backend is built and tested. This static dashboard cannot send messages to Minecraft.</div>
+        </div>
+
+        <div class="card full">
+          <div class="card-head"><div class="card-title">Maintenance history</div><span class="muted small">Live history unavailable</span></div>
+          <div class="kv"><span>Last maintenance</span><b class="muted">Not available</b></div>
+          <div class="kv"><span>Last completion result</span><b class="muted">Not available</b></div>
+          <div class="kv"><span>Next scheduled backup</span><b class="muted">Daily at 4:00 AM Pacific</b></div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="settings">
+      <div class="grid">
+        <div class="card full">
+          <div class="card-head"><div><div class="card-title">Dashboard settings</div><div class="muted small">Current prototype configuration</div></div><span class="status demo"><i class="dot"></i>Prototype</span></div>
+          <div class="kv"><span>Dashboard mode</span><b>Static HTML · GitHub Pages</b></div>
+          <div class="kv"><span>Signed-in display name</span><b>Admin</b></div>
+          <div class="kv"><span>Demo username</span><b>1</b></div>
+          <div class="kv"><span>Demo password</span><b>1</b></div>
+          <div class="kv"><span>Authentication status</span><b>Not secure · Demo only</b></div>
+          <div class="notice">The 1 / 1 sign-in is only a visual demo. It is stored in the page's JavaScript and can be bypassed. Do not use real credentials or treat this page as private access control.</div>
+        </div>
+
+        <div class="card full">
+          <div class="card-head"><div class="card-title">Minecraft server configuration</div><span class="muted small">Reference information</span></div>
+          <div class="kv"><span>Server name</span><b>Season 2 SMP</b></div>
+          <div class="kv"><span>Server platform</span><b>Paper</b></div>
+          <div class="kv"><span>Game version</span><b>26.3</b></div>
+          <div class="kv"><span>Local Java port</span><b>25565</b></div>
+          <div class="kv"><span>Bedrock port</span><b>19132</b></div>
+          <div class="kv"><span>Maximum players</span><b>20</b></div>
+          <div class="kv"><span>View distance</span><b>8 chunks</b></div>
+          <div class="kv"><span>Simulation distance</span><b>6 chunks</b></div>
+          <div class="kv"><span>Timezone</span><b>America/Los_Angeles</b></div>
+        </div>
+
+        <div class="card full">
+          <div class="card-head"><div class="card-title">Network addresses</div><span class="muted small">Playit.gg · current saved values</span></div>
+          <div class="connection-row"><div><div class="connection-label">Java Edition</div><div class="connection-address">stalling-seeing.tun.ply.gg:36695</div></div></div>
+          <div class="connection-row"><div><div class="connection-label">Bedrock Edition</div><div class="connection-address">stalling-unusual.tun.ply.gg · Port 19132</div></div></div>
+          <p class="muted small" style="margin:10px 0 0">Update these reference values if your Playit tunnel addresses or ports change.</p>
+        </div>
+
+        <div class="card full">
+          <div class="card-head"><div class="card-title">Security and connection requirements</div><span class="status demo"><i class="dot"></i>Not configured</span></div>
+          <div class="kv"><span>Secure backend</span><b>Not connected</b></div>
+          <div class="kv"><span>Real user authentication</span><b>Not configured</b></div>
+          <div class="kv"><span>Encrypted server communication</span><b>Not configured</b></div>
+          <div class="kv"><span>Role-based permissions</span><b>Not configured</b></div>
+          <div class="kv"><span>Audit log for actions</span><b>Not configured</b></div>
+          <div class="notice">Before any button can control the server, the dashboard needs a separately hosted backend with proper authentication, authorization, encrypted communication, and action logging. GitHub Pages should only host the front end.</div>
+        </div>
+
+        <div class="card full">
+          <div class="card-head"><div class="card-title">Account</div></div>
+          <p class="muted small">End your current demo session on this device.</p>
+          <button class="action danger" id="logout" type="button">Log out</button>
+        </div>
+      </div>
+    </section>
   </main>
 </div>
 <div class="toast" id="toast"></div>
