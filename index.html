@@ -116,7 +116,35 @@ A secure backend and authentication are required before enabling real server act
         </div>
       </div>
     </section>
-    <section class="section" id="backups"><div class="card"><div class="card-head"><div class="card-title">Backups</div><span class="muted small">Backup automation is configured on Ubuntu</span></div><div class="kv"><span>Backup schedule</span><b>Daily · 4:00 AM Pacific</b></div><div class="kv"><span>Retention</span><b>7 most recent</b></div><div class="notice">This page is informational only. It cannot list or restore server backups until connected to a backend.</div></div></section>
+    <section class="section" id="backups">
+      <div class="grid">
+        <div class="card stat"><div class="muted small">SCHEDULE</div><div class="value" style="font-size:21px">Daily</div><div class="muted small">4:00 AM Pacific</div></div>
+        <div class="card stat"><div class="muted small">RETENTION</div><div class="value">7</div><div class="muted small">Most recent archives</div></div>
+        <div class="card stat"><div class="muted small">BACKUP STATUS</div><div class="value"><span class="status demo"><i class="dot"></i>Not live</span></div><div class="muted small">No backend connection</div></div>
+        <div class="card stat"><div class="muted small">BACKUP LOCATION</div><div class="value" style="font-size:16px">Local</div><div class="muted small">Ubuntu server storage</div></div>
+        <div class="card full">
+          <div class="card-head"><div><div class="card-title">Automatic backups</div><div class="muted small">Current server backup configuration</div></div><span class="status"><i class="dot"></i>Configured on Ubuntu</span></div>
+          <div class="kv"><span>Schedule</span><b>Every day at 4:00 AM Pacific</b></div>
+          <div class="kv"><span>Backup directory</span><b>/home/mc/season2-backups</b></div>
+          <div class="kv"><span>Backup script</span><b>/home/mc/backup-season2.sh</b></div>
+          <div class="kv"><span>Retention policy</span><b>Keep the 7 newest archives</b></div>
+          <div class="kv"><span>Included data</span><b>World, server.properties, ops.json, plugins</b></div>
+          <p class="muted small" style="margin:12px 0 0">The current script safely stops the Minecraft service while creating the archive, then starts it again when finished.</p>
+        </div>
+        <div class="card full">
+          <div class="card-head"><div class="card-title">Backup history</div><span class="muted small">Live file listing unavailable</span></div>
+          <div class="kv"><span>Latest backup</span><b class="muted">Connect backend to check</b></div>
+          <div class="kv"><span>Archive size</span><b class="muted">Unavailable</b></div>
+          <div class="kv"><span>Last result</span><b class="muted">Unavailable</b></div>
+          <div class="notice">Your backup schedule is configured, but this page cannot verify completed backups, show archive files, or restore data until a secure backend is connected.</div>
+        </div>
+        <div class="card full">
+          <div class="card-head"><div class="card-title">Manual backup</div><span class="muted small">Backend required</span></div>
+          <div class="actions"><button class="action" type="button" disabled>Create backup now</button><button class="action" type="button" disabled>Restore backup</button></div>
+          <p class="muted small" style="margin:12px 0 0">Manual backup and restore actions are disabled here to prevent the static page from implying that it can access server files.</p>
+        </div>
+      </div>
+    </section>
     <section class="section" id="settings"><div class="card"><div class="card-head"><div class="card-title">Settings</div></div><div class="kv"><span>Dashboard mode</span><b>Static HTML demo</b></div><div class="kv"><span>Authentication</span><b>Demo only</b></div><div class="notice">The demo sign-in accepts username 1 and password 1. This is not real security; anyone who can access the HTML can inspect or bypass it. Do not use a real password here.</div><button class="action danger" id="logout">Log out</button></div></section>
   </main>
 </div>
