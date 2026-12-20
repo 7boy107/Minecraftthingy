@@ -19,8 +19,9 @@ main{padding:26px clamp(18px,3vw,42px);max-width:1500px;width:100%;margin:auto}.
 .progress{height:7px;border-radius:99px;background:#263446;overflow:hidden;margin:10px 0 6px}.progress span{display:block;height:100%;width:42%;background:linear-gradient(90deg,#5d9ee8,#8ac4ff);border-radius:99px}.kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #243142}.kv:last-child{border:0}.kv span:first-child{color:var(--muted)}.notice{border:1px solid #5c4b2e;background:#2b2418;color:#e8cb8c;padding:11px 12px;border-radius:9px;font-size:12px;margin-top:14px}
 .log{background:#0a111a;border:1px solid #243244;border-radius:9px;padding:12px;font:11px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;color:#a8b9cc;min-height:130px;white-space:pre-wrap}
 .section{display:none}.section.active{display:block}.toast{position:fixed;right:22px;bottom:22px;background:#1c2b3c;border:1px solid #3b536f;color:#e8f2ff;padding:12px 16px;border-radius:10px;box-shadow:0 12px 35px #0008;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+.connection-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #243142}.connection-row:last-of-type{border-bottom:0}.connection-label{font-size:12px;color:var(--muted);margin-bottom:4px}.connection-address{font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:#e5efff;overflow-wrap:anywhere}.copy-btn{background:#1b2a3c;border:1px solid #30445e;color:#dceaff;padding:7px 10px;border-radius:8px;font-size:11px;white-space:nowrap}.copy-btn:hover{background:#243951}
 @media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid var(--line);padding:12px}.side-brand{padding:0 6px 10px}.nav-label,.side-bottom{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:8px 10px}.stat{grid-column:span 6}.wide-card,.side-card{grid-column:1/-1}}
-@media(max-width:480px){main{padding:18px 13px}.stat{grid-column:1/-1}.topbar{align-items:flex-start;flex-direction:column}.user-pill{display:none}}
+@media(max-width:480px){main{padding:18px 13px}.stat{grid-column:1/-1}.topbar{align-items:flex-start;flex-direction:column}.user-pill{display:none}.connection-row{grid-template-columns:1fr auto}}
 </style>
 </head>
 <body>
@@ -56,40 +57,72 @@ main{padding:26px clamp(18px,3vw,42px);max-width:1500px;width:100%;margin:auto}.
         <div class="card stat"><div class="muted small">PLAYERS ONLINE</div><div class="value">—</div><div class="muted small">Waiting for server connection</div></div>
         <div class="card stat"><div class="muted small">UPTIME</div><div class="value">—</div><div class="muted small">Not connected</div></div>
         <div class="card stat"><div class="muted small">MEMORY</div><div class="value">—</div><div class="muted small">Live metrics unavailable</div></div>
-        <div class="card wide-card"><div class="card-head"><div class="card-title">Server controls</div><span class="muted small">Actions are placeholders</span></div><div class="actions"><button class="action" data-demo="Start server">▶ Start</button><button class="action" data-demo="Stop server">■ Stop</button><button class="action" data-demo="Restart server">↻ Restart</button></div><div class="notice">These buttons do not control Ubuntu yet. A secure backend and authentication are required before enabling real server actions.</div></div>
-        <div class="card side-card"><div class="card-head"><div class="card-title">Server details</div></div><div class="kv"><span>Server name</span><b>Season 2 SMP</b></div><div class="kv"><span>Platform</span><b>Paper</b></div><div class="kv"><span>Game version</span><b>26.3</b></div><div class="kv"><span>Java port</span><b>25565</b></div></div>
+        <div class="card wide-card"><div class="card-head"><div class="card-title">Server controls</div><span class="muted small">Actions are placeholders</span></div><div class="actions"><button class="action" data-demo="Start server">▶ Start</button><button class="action" data-demo="Stop server">■ Stop</button><button class="action" data-demo="Restart server">↻ Restart</button></div><div class="notice">These buttons do not control Ubuntu yet.
+A secure backend and authentication are required before enabling real server actions.</div></div>
+        <div class="card side-card"><div class="card-head"><div class="card-title">Server details</div></div><div class="kv"><span>Server name</span><b>Season 2 SMP</b></div><div class="kv"><span>Platform</span><b>Paper</b></div><div class="kv"><span>Game version</span><b>26.3</b></div><div class="kv"><span>Local Java port</span><b>25565</b></div></div>
+        <div class="card full"><div class="card-head"><div class="card-title">Player connection addresses</div><span class="muted small">Playit.gg</span></div>
+          <div class="connection-row"><div><div class="connection-label">Java Edition</div><div class="connection-address" id="javaAddress">stalling-seeing.tun.ply.gg:36695</div></div><button class="copy-btn" type="button" data-copy="javaAddress">Copy</button></div>
+          <div class="connection-row"><div><div class="connection-label">Bedrock Edition</div><div class="connection-address" id="bedrockAddress">stalling-unusual.tun.ply.gg</div><div class="muted small">Port: 19132</div></div><button class="copy-btn" type="button" data-copy="bedrockAddress">Copy</button></div>
+          <div class="muted small" style="margin-top:10px">These are the current connection details saved in this dashboard. If Playit changes an address or port, update it here.</div>
+        </div>
         <div class="card full"><div class="card-head"><div class="card-title">Recent activity</div><span class="muted small">Sample entries</span></div><div class="log">[SYSTEM] Season 2 Control Panel loaded
 [INFO] Dashboard is running in local demo mode
 [WAIT] Connect a secure server backend to display live logs</div></div>
       </div>
     </section>
-    <section class="section" id="console"><div class="card"><div class="card-head"><div class="card-title">Server console</div><span class="status demo"><i class="dot"></i>Not connected</span></div><div class="log">Console output will appear here after a secure backend is configured.</div><div class="field"><label for="command">Send console command</label><input id="command" placeholder="Console connection not configured" disabled></div><button class="action" disabled>Send command</button></div></section>
+    <section class="section" id="console">
+      <div class="grid">
+        <div class="card full">
+          <div class="card-head">
+            <div><div class="card-title">Live server console</div><div class="muted small">Minecraft server output and command access</div></div>
+            <span class="status demo"><i class="dot"></i>Backend not connected</span>
+          </div>
+          <div class="log" id="consoleOutput">[CONTROL PANEL] Console page ready
+[CONNECTION] No secure connection to the Ubuntu server
+[INFO] Live server output will appear here once the backend is configured
+[LOCKED] Command execution is disabled until secure authentication is implemented</div>
+          <div class="actions" style="margin-top:12px">
+            <button class="action" type="button" id="clearConsole">Clear display</button>
+            <button class="action" type="button" disabled title="Backend connection required">Reconnect</button>
+          </div>
+        </div>
+        <div class="card full">
+          <div class="card-head"><div class="card-title">Send a server command</div><span class="muted small">Unavailable in demo mode</span></div>
+          <div class="field"><label for="command">Command</label><input id="command" placeholder="Backend connection required" disabled></div>
+          <div class="actions"><button class="action" type="button" disabled>Send command</button></div>
+          <div class="notice">Commands can change or damage your Minecraft world. This input will only be enabled after the dashboard has a secure, authenticated connection to your server.</div>
+        </div>
+      </div>
+    </section>
     <section class="section" id="players"><div class="card"><div class="card-head"><div class="card-title">Player management</div><span class="muted small">Live player list unavailable</span></div><p class="muted">Connect the backend to view online players, manage permissions, and see player activity.</p></div></section>
     <section class="section" id="backups"><div class="card"><div class="card-head"><div class="card-title">Backups</div><span class="muted small">Backup automation is configured on Ubuntu</span></div><div class="kv"><span>Backup schedule</span><b>Daily · 4:00 AM Pacific</b></div><div class="kv"><span>Retention</span><b>7 most recent</b></div><div class="notice">This page is informational only. It cannot list or restore server backups until connected to a backend.</div></div></section>
-    <section class="section" id="settings"><div class="card"><div class="card-head"><div class="card-title">Settings</div></div><div class="kv"><span>Dashboard mode</span><b>Local prototype</b></div><div class="kv"><span>Authentication</span><b>Demo only</b></div><div class="notice">The sign-in screen accepts any non-empty username and password. It is not real security. Do not use a real password here or expose this file as a public website.</div><button class="action danger" id="logout">Log out</button></div></section>
+    <section class="section" id="settings"><div class="card"><div class="card-head"><div class="card-title">Settings</div></div><div class="kv"><span>Dashboard mode</span><b>Static HTML demo</b></div><div class="kv"><span>Authentication</span><b>Demo only</b></div><div class="notice">The demo sign-in accepts username 1 and password 1. This is not real security; anyone who can access the HTML can inspect or bypass it. Do not use a real password here.</div><button class="action danger" id="logout">Log out</button></div></section>
   </main>
 </div>
 <div class="toast" id="toast"></div>
 <script>
+function showToast(message) {
+  var toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.classList.add('show');
+  window.setTimeout(function() { toast.classList.remove('show'); }, 2600);
+}
 function handleLogin(event) {
   event.preventDefault();
   var username = document.getElementById('username').value.trim();
   var password = document.getElementById('password').value;
   var error = document.getElementById('loginError');
-
   if (username !== '1' || password !== '1') {
     error.textContent = 'Incorrect demo login. Enter 1 for both username and password.';
     error.style.display = 'block';
     return false;
   }
-
   error.style.display = 'none';
   document.getElementById('userDisplay').textContent = 'Admin';
   document.getElementById('login').classList.add('hidden');
   document.getElementById('app').classList.remove('hidden');
   return false;
 }
-
 document.querySelectorAll('.nav button').forEach(function(btn) {
   btn.addEventListener('click', function() {
     document.querySelectorAll('.nav button').forEach(function(b) { b.classList.remove('active'); });
@@ -99,16 +132,29 @@ document.querySelectorAll('.nav button').forEach(function(btn) {
     document.getElementById('pageTitle').textContent = btn.textContent.trim();
   });
 });
-
 document.querySelectorAll('[data-demo]').forEach(function(btn) {
   btn.addEventListener('click', function() {
-    var toast = document.getElementById('toast');
-    toast.textContent = btn.dataset.demo + ' is disabled in demo mode.';
-    toast.classList.add('show');
-    window.setTimeout(function() { toast.classList.remove('show'); }, 2600);
+    showToast(btn.dataset.demo + ' is disabled in demo mode.');
   });
 });
-
+document.querySelectorAll('[data-copy]').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var target = document.getElementById(btn.dataset.copy);
+    var value = target.textContent.trim();
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(value).then(function() {
+        showToast('Address copied.');
+      }).catch(function() {
+        showToast('Copy failed. Please select the address and copy it.');
+      });
+    } else {
+      showToast('Please select the address and copy it manually.');
+    }
+  });
+});
+document.getElementById('clearConsole').addEventListener('click', function() {
+  document.getElementById('consoleOutput').textContent = '[DISPLAY CLEARED] No live server connection is active.';
+});
 document.getElementById('logout').addEventListener('click', function() {
   document.getElementById('app').classList.add('hidden');
   document.getElementById('login').classList.remove('hidden');
